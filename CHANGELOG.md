@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Tabs in header bar to switch views between MLB and NHL
+- Separate View files for MLB and NHL
+- NHL PeriodByPeriod.tsx secondary component to show goals per team for each period
+- TeamBadge.tsx as a display component for each NHL team badge
+- NHLConcludedGame.tsx, NHLCurrentGame.tsx and NHLUpcomingGameCard.tsx
+- nhlFormat.ts as a utility file for formatting NHL data
+
 ## [1.0.0] - 2026-10-03
 
 First versioned release. Captures the dashboard as it was running in production

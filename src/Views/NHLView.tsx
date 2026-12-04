@@ -1,0 +1,122 @@
+/* eslint-disable react-hooks/set-state-in-effect */
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { useEffect, useState, type JSX } from 'react'
+import NHLCurrentGame from '../Modules/Sports/NHL/NHLCurrentGame'
+import NHLConcludedGameCard from '../Modules/Sports/NHL/NHLConcludedGame'
+import NHLUpcomingGameCard from '../Modules/Sports/NHL/NHLUpcomingGameCard'
+import PeriodByPeriod from '../Components/NHL/PeriodByPeriod'
+import PositionLeaders from '../Components/NHL/ForwardLeaders'
+
+type PrimaryView = 'inProgress' | 'concluded' | 'upcoming'
+
+interface NHLViewProps {
+  games: any // games.nhl from the SSE payload (undefined before the first message)
+}
+
+const PRIMARY_ROTATION_MS = 20000
+const SECONDARY_ROTATION_MS = 5000
+
+const NHLView = ({ games }: NHLViewProps) => {
+  const [primaryRotationIndex, setPrimaryRotationIndex] = useState(0)
+  const [currentSecondaryIndex, setCurrentSecondaryIndex] = useState(0)
+
+  const isGameInProgress = games?.viewStatus === 'inProgress'
+
+  // Only rotate through views that actually have a game to show.
+  const rotatingPrimaryModules: PrimaryView[] = []
+  if (games?.nhlLastGame) rotatingPrimaryModules.push('concluded')
+  if (games?.nhlNextGame) rotatingPrimaryModules.push('upcoming')
+
+  const currentPrimaryModule: PrimaryView | undefined =
+    isGameInProgress
+      ? 'inProgress'
+      : rotatingPrimaryModules[primaryRotationIndex % rotatingPrimaryModules.length]
+
+  const PRIMARY_COMPONENTS: Record<PrimaryView, JSX.Element> = {
+    inProgress: <NHLCurrentGame values={games?.nhlCurrentGame} />,
+    concluded: <NHLConcludedGameCard values={games?.nhlLastGame} />,
+    upcoming: <NHLUpcomingGameCard values={games?.nhlNextGame} />
+  }
+
+  // Stats come from the live game while one is on, otherwise the last game
+  // (the API decides which). Any module without data is left out.
+  const statModules = [
+    games?.periodByPeriod && (
+      <PeriodByPeriod
+        key='periods'
+        awayTeam={games.periodByPeriod.away}
+        homeTeam={games.periodByPeriod.home}
+      />
+    ),
+    games?.forwardLeaders && (
+      <PositionLeaders
+        key='forwards'
+        leftSidePlayers={games.forwardLeaders.away}
+        rightSidePlayers={games.forwardLeaders.home}
+      />
+    ),
+    games?.defenseLeaders && (
+      <PositionLeaders
+        key='defense'
+        leftSidePlayers={games.defenseLeaders.away}
+        rightSidePlayers={games.defenseLeaders.home}
+      />
+    ),
+    games?.goalieSummary && (
+      <PositionLeaders
+        key='goalies'
+        leftSidePlayers={games.goalieSummary.away}
+        rightSidePlayers={games.goalieSummary.home}
+      />
+    )
+  ].filter(Boolean) as JSX.Element[]
+
+  // Nothing secondary for upcoming games yet (Central standings could go here).
+  const secondaryModules = currentPrimaryModule === 'upcoming' ? [] : statModules
+
+  useEffect(() => {
+    if (isGameInProgress) return
+
+    const interval = setInterval(() => {
+      setPrimaryRotationIndex((prevIndex) => prevIndex + 1)
+    }, PRIMARY_ROTATION_MS)
+
+    return () => clearInterval(interval)
+  }, [isGameInProgress])
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSecondaryIndex((prevIndex) => prevIndex + 1)
+    }, SECONDARY_ROTATION_MS)
+
+    return () => clearInterval(interval)
+  }, [])
+
+  useEffect(() => {
+    setCurrentSecondaryIndex(0)
+  }, [currentPrimaryModule])
+
+  const PrimaryComponent = currentPrimaryModule
+    ? PRIMARY_COMPONENTS[currentPrimaryModule]
+    : <div style={{ flex: 1, alignContent: 'center' }}>Loading NHL data…</div>
+
+  // Guard against an empty list: index % 0 is NaN, which would pick undefined.
+  const SecondaryComponent = secondaryModules.length
+    ? secondaryModules[currentSecondaryIndex % secondaryModules.length]
+    : null
+
+  return (
+    <>
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+        {PrimaryComponent}
+      </div>
+      {SecondaryComponent && (
+        <div style={{ flexShrink: 0 }}>
+          {SecondaryComponent}
+        </div>
+      )}
+    </>
+  )
+}
+
+export default NHLView
