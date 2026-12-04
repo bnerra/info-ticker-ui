@@ -22,9 +22,9 @@ const PeriodByPeriod: React.FC<ScoreboardProps> = ({ awayTeam, homeTeam }) => {
   // Generate headers array (e.g., [1, 2, 3, ..., 9, 10...])
   const periodHeaders = Array.from({ length: totalPeriodsToDisplay }, (_, i) => i + 1)
 
-  if (totalPeriodsToDisplay === 4) {
-    console.log({periodHeaders})
-  }
+  // if (totalPeriodsToDisplay === 4) {
+  //   console.log({periodHeaders})
+  // }
   // Helper function to safely render the inning score or an empty placeholder
   const renderPeriodScore = (score: number | null | undefined) => {
     if (score === null || score === undefined) return '-'
