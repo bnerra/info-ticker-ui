@@ -15,6 +15,7 @@ interface NHLViewProps {
 
 const PRIMARY_ROTATION_MS = 20000
 const SECONDARY_ROTATION_MS = 5000
+const SECONDARY_HEIGHT = '170px'
 
 const NHLView = ({ games }: NHLViewProps) => {
   const [primaryRotationIndex, setPrimaryRotationIndex] = useState(0)
@@ -111,7 +112,7 @@ const NHLView = ({ games }: NHLViewProps) => {
         {PrimaryComponent}
       </div>
       {SecondaryComponent && (
-        <div style={{ flexShrink: 0 }}>
+        <div style={{ flexShrink: 0, height: SECONDARY_HEIGHT }}>
           {SecondaryComponent}
         </div>
       )}

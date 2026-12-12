@@ -32,8 +32,8 @@ const PeriodByPeriod: React.FC<ScoreboardProps> = ({ awayTeam, homeTeam }) => {
   }
 
   return (
-    <div style={{ overflowX: 'auto', fontFamily: 'sans-serif' }}>
-      <table style={{ borderCollapse: 'collapse', width: '100%', minWidth: '700px', textAlign: 'center', fontSize: '30px' }}>
+    <div style={{ overflowX: 'auto', fontFamily: 'sans-serif', height: '100%' }}>
+      <table style={{ borderCollapse: 'collapse', width: '100%', minWidth: '700px', textAlign: 'center', fontSize: '35px', height: '100%' }}>
         <thead>
           <tr style={{ backgroundColor: '#1a222c', color: 'grey' }}>
             <th style={{ padding: '10px', textAlign: 'left', border: '1px solid #ddd' }} />

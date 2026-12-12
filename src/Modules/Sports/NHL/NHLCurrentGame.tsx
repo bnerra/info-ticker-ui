@@ -14,8 +14,8 @@ const NHLCurrentGame = (values: any) => {
 
   const { away, home, clock, periodDescriptor } = gameData
 
-  const period = formatPeriod(periodDescriptor)
   const isIntermission = clock?.inIntermission
+  const period = formatPeriod(periodDescriptor)
 
   const renderTeam = (team: any, useSecondary = false) => (
     <div style={{ display: 'grid', gridTemplateRows: '1.4fr 1.6fr 0.6fr', backgroundColor: '#1a222c' }}>
@@ -25,7 +25,7 @@ const NHLCurrentGame = (values: any) => {
       <div style={{ alignContent: 'center', fontSize: '150px', fontFamily: 'sans-serif', color: textColor }}>
         {team.score ?? 0}
       </div>
-      <div style={{ alignContent: 'end', marginBottom: '10px', fontSize: '32px', fontFamily: 'inter', color: subTextColor }}>
+      <div style={{ alignContent: 'end', marginBottom: '10px', fontSize: '40px', fontFamily: 'inter', color: subTextColor }}>
         {/* The boxscore omits sog until a team records its first shot. */}
         SOG {team.sog ?? 0}
       </div>
@@ -42,10 +42,10 @@ const NHLCurrentGame = (values: any) => {
           <div className='live-dot' />
           <span style={{ fontWeight: 'bold', color: 'white', fontSize: '28px' }}>LIVE</span>
         </div>
-        <p style={{ fontSize: '63px' }}>
+        <p style={{ fontSize: '63px', whiteSpace: 'nowrap' }}>
           {isIntermission ? `END ${period}` : period}
         </p>
-        <p style={{ fontSize: '60px' }}>
+        <p style={{ fontSize: '60px', whiteSpace: 'nowrap' }}>
           {isIntermission ? `INT ${clock?.timeRemaining ?? ''}` : clock?.timeRemaining}
         </p>
       </div>
