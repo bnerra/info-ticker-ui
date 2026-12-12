@@ -3,6 +3,7 @@ import TeamBadge from '../../../Components/NHL/TeamBadge'
 import { formatFinal, formatGameDate, formatRecord, homeBadgeNeedsSecondary } from '../../../utils/nhlFormat'
 
 const textColor = '#f5f7fa'
+const subTextColor = '#cfcfcf'
 
 const NHLConcludedGameCard = (values: any) => {
   const gameData = values.values
@@ -19,12 +20,18 @@ const NHLConcludedGameCard = (values: any) => {
 
       {/* AWAY TEAM INFO */}
       <div style={{ display: 'grid', gridTemplateColumns: '2.2fr 1.2fr', backgroundColor: '#1a222c' }}>
-        <div style={{ display: 'grid', alignContent: 'center', rowGap: '30px' }}>
+        <div style={{ display: 'grid', alignContent: 'center', rowGap: '50px', paddingTop: '45px' }}>
           <div>
             <TeamBadge abbreviation={away.abbreviation} />
           </div>
-          <div style={{ fontSize: '55px', fontFamily: 'sans-serif', color: textColor }}>
-            ({formatRecord(away.record)})
+          
+          <div style={{ display: 'grid', rowGap: '40px'}}>
+            <div style={{ fontSize: '52px', fontFamily: 'sans-serif', color: textColor }}>
+              ({formatRecord(away.record)})
+            </div>
+            <div style={{ fontSize: '36px', fontFamily: 'inter', color: subTextColor }}>
+              SOG {away.sog ?? 0}
+            </div>
           </div>
         </div>
         <div style={{ alignContent: 'center', fontSize: '125px', fontFamily: 'sans-serif', color: textColor }}>
@@ -47,12 +54,18 @@ const NHLConcludedGameCard = (values: any) => {
         <div style={{ alignContent: 'center', fontSize: '125px', fontFamily: 'sans-serif', color: textColor }}>
           {home.score}
         </div>
-        <div style={{ display: 'grid', alignContent: 'center', rowGap: '30px' }}>
+        <div style={{ display: 'grid', alignContent: 'center', rowGap: '50px', paddingTop: '45px' }}>
           <div>
             <TeamBadge abbreviation={home.abbreviation} useSecondary={homeSecondary} />
           </div>
-          <div style={{ fontSize: '55px', fontFamily: 'sans-serif', color: textColor }}>
-            ({formatRecord(home.record)})
+
+          <div style={{ display: 'grid', rowGap: '40px'}}>
+            <div style={{ fontSize: '52px', fontFamily: 'sans-serif', color: textColor }}>
+              ({formatRecord(home.record)})
+            </div>
+            <div style={{ fontSize: '36px', fontFamily: 'inter', color: subTextColor }}>
+              SOG {home.sog ?? 0}
+            </div>
           </div>
         </div>
       </div>

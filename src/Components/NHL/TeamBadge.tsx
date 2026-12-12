@@ -6,7 +6,7 @@ interface TeamBadgeProps {
   fontSize?: string
 }
 
-const TeamBadge = ({ abbreviation, useSecondary = false, fontSize = '90px' }: TeamBadgeProps) => {
+const TeamBadge = ({ abbreviation, useSecondary = false, fontSize = '95px' }: TeamBadgeProps) => {
   const team = nhlTeams.find((t: any) => t.abbreviation === abbreviation)
 
   const background = useSecondary ? team?.secondaryColor : team?.primaryColor

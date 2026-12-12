@@ -34,7 +34,7 @@ const PositionLeaders: React.FC<PositionMatchupProps> = ({ leftSidePlayers, righ
   const styles = {
     container: {
       width: '1024px',
-      height: '140px',
+      height: '100%',
       margin: '0 auto',
       padding: '0 18px',
       backgroundColor: '#1a222c',
@@ -73,11 +73,11 @@ const PositionLeaders: React.FC<PositionMatchupProps> = ({ leftSidePlayers, righ
     batterBlock: {
       display: 'flex',
       gap: '16px',
-      fontSize: '27px'
+      fontSize: '29px'
     },
     nameLeft: {
       fontFamily: 'sans-serif',
-      fontSize: '28px',
+      fontSize: '30px',
       fontWeight: '600',
       color: '#e7e7e7',
       textAlign: 'right' as const,
@@ -85,7 +85,7 @@ const PositionLeaders: React.FC<PositionMatchupProps> = ({ leftSidePlayers, righ
     },
     nameRight: {
       fontFamily: 'sans-serif',
-      fontSize: '28px',
+      fontSize: '30px',
       fontWeight: '600',
       color: '#e7e7e7',
       textAlign: 'left' as const,
