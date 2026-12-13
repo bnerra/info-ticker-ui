@@ -72,8 +72,25 @@ const NHLView = ({ games }: NHLViewProps) => {
     )
   ].filter(Boolean) as JSX.Element[]
 
-  // Nothing secondary for upcoming games yet (Central standings could go here).
-  const secondaryModules = currentPrimaryModule === 'upcoming' ? [] : statModules
+  const upcomingModules = [
+    games?.hotSkaters && (
+      <PositionLeaders
+        key='hot-skaters'
+        leftSidePlayers={games.hotSkaters.away}
+        rightSidePlayers={games.hotSkaters.home}
+      />
+    ),
+    games?.goalieMatchup && (
+      <PositionLeaders
+        key='goalie-matchup'
+        stacked
+        leftSidePlayers={games.goalieMatchup.away}
+        rightSidePlayers={games.goalieMatchup.home}
+      />
+    )
+  ].filter(Boolean) as JSX.Element[]
+
+  const secondaryModules = currentPrimaryModule === 'upcoming' ? upcomingModules : statModules
 
   useEffect(() => {
     if (isGameInProgress) return
