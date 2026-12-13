@@ -8,9 +8,10 @@ export interface DynamicPlayerData {
 interface PositionMatchupProps {
   leftSidePlayers: DynamicPlayerData[]
   rightSidePlayers: DynamicPlayerData[]
+  stacked?: boolean
 }
 
-const PositionLeaders: React.FC<PositionMatchupProps> = ({ leftSidePlayers, rightSidePlayers }) => {
+const PositionLeaders: React.FC<PositionMatchupProps> = ({ leftSidePlayers, rightSidePlayers, stacked = false }) => {
 
  if (!leftSidePlayers && !rightSidePlayers) {
   return <></>
@@ -20,7 +21,7 @@ const PositionLeaders: React.FC<PositionMatchupProps> = ({ leftSidePlayers, righ
     const isRightAligned = alignment === 'left'
 
     return (
-      <div style={styles.batterBlock}>
+      <div style={{ ...styles.batterBlock, ...(stacked && { flexDirection: 'column' as const, gap: '2px '})}}>
         <div style={isRightAligned ? styles.nameLeft : styles.nameRight}>
           {player.name}
         </div>
