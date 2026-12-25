@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - add paged scoring summary to NHL cache
 ### Fixed
 - fixed period by period labels to correctly show OT and SO
+### Changed
+- sizing, 7-second rotation
 
 ## [1.1.0] - 2026-12-03
 
