@@ -14,7 +14,7 @@ interface NHLViewProps {
 }
 
 const PRIMARY_ROTATION_MS = 20000
-const SECONDARY_ROTATION_MS = 5000
+const SECONDARY_ROTATION_MS = 7000
 const SECONDARY_HEIGHT = '170px'
 
 const NHLView = ({ games }: NHLViewProps) => {
@@ -47,8 +47,16 @@ const NHLView = ({ games }: NHLViewProps) => {
         key='periods'
         awayTeam={games.periodByPeriod.away}
         homeTeam={games.periodByPeriod.home}
+        labels={games.periodByPeriod.labels}
       />
     ),
+    ...(games?.scoringSummary ?? []).map((page: any, index: number) => (
+      <PositionLeaders
+        key={`scoring-${index}`}
+        leftSidePlayers={page.away}
+        rightSidePlayers={page.home}
+      />
+    )),
     games?.forwardLeaders && (
       <PositionLeaders
         key='forwards'

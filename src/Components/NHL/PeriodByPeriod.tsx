@@ -13,14 +13,18 @@ export interface TeamScore {
 interface ScoreboardProps {
   awayTeam: TeamScore
   homeTeam: TeamScore
+  labels?: string[]
 }
 
-const PeriodByPeriod: React.FC<ScoreboardProps> = ({ awayTeam, homeTeam }) => {
+const PeriodByPeriod: React.FC<ScoreboardProps> = ({ awayTeam, homeTeam, labels }) => {
   // Determine total innings to display (minimum of 9, or maximum played in case of extra innings)
   const totalPeriodsToDisplay = Math.max(3, awayTeam?.score?.length, homeTeam?.score?.length)
   
   // Generate headers array (e.g., [1, 2, 3, ..., 9, 10...])
-  const periodHeaders = Array.from({ length: totalPeriodsToDisplay }, (_, i) => i + 1)
+  const periodHeaders = Array.from(
+    { length: totalPeriodsToDisplay },
+    (_, i) => labels?.[i] ?? String(i + 1)
+  )
 
   // if (totalPeriodsToDisplay === 4) {
   //   console.log({periodHeaders})
