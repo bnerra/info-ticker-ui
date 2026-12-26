@@ -24,8 +24,8 @@ const withTotal = (name: string, total: number | null) =>
 const GoalOverlay = ({ goal, awayAbbr, homeAbbr, celebrate = false }: GoalOverlayProps) => {
   const team = getNhlTeam(goal.teamAbbrev)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const confettiColor = team?.secondaryColor ?? '#ffffff'
 
-  // Blues goals: burst confetti from the center of the goal details.
   useEffect(() => {
     if (!celebrate || !canvasRef.current) return
 
@@ -40,11 +40,11 @@ const GoalOverlay = ({ goal, awayAbbr, homeAbbr, celebrate = false }: GoalOverla
         x: 0.5,
         y: 0.35
       },
-      colors: [team?.secondaryColor ?? '#ffffff', '#ffffff']
+      colors: [confettiColor ?? '#ffffff', '#ffffff']
     })
 
     return () => fire.reset()
-  }, [celebrate])
+  }, [celebrate, confettiColor])
 
   const assists = goal.assists.length
     ? 'Assists: ' + goal.assists.map((a: any) => withTotal(a.name, a.assistsToDate)).join(', ')
