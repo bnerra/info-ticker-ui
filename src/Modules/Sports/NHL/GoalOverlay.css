@@ -37,3 +37,45 @@
 @keyframes goal-fade-out {
   to { opacity: 0; }
 }
+
+/* Blues-only extras. Only opacity and transform are animated (cheap on the Pi). */
+
+/* Gold flash on arrival */
+.goal-overlay-celebrate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--team-secondary);
+  pointer-events: none;
+  animation: goal-flash 0.8s ease-out both;
+}
+
+/* Red goal light blinking around the edge */
+.goal-overlay-celebrate::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 14px solid #e4002b;
+  opacity: 0;
+  pointer-events: none;
+  animation: goal-light 0.5s linear 8;
+}
+
+/* "GOAL" throbs after it pops in */
+.goal-overlay-celebrate .goal-title {
+  animation: goal-pop 0.6s ease-out both, goal-throb 0.9s ease-in-out 0.6s 5;
+}
+
+@keyframes goal-flash {
+  from { opacity: 0.9; }
+  to { opacity: 0; }
+}
+
+@keyframes goal-light {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes goal-throb {
+  50% { transform: scale(1.06); }
+}

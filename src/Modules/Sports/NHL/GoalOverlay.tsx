@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import type React from 'react'
 import TeamBadge from '../../../Components/NHL/TeamBadge'
 import { getNhlTeam } from '../../../utils/nhlFormat'
 import './GoalOverlay.css'
@@ -12,12 +13,13 @@ interface GoalOverlayProps {
   goal: any
   awayAbbr: string
   homeAbbr: string
+  celebrate?: boolean
 }
 
 const withTotal = (name: string, total: number | null) =>
   total != null ? `${name} (${total})` : name
 
-const GoalOverlay = ({ goal, awayAbbr, homeAbbr }: GoalOverlayProps) => {
+const GoalOverlay = ({ goal, awayAbbr, homeAbbr, celebrate = false }: GoalOverlayProps) => {
   const team = getNhlTeam(goal.teamAbbrev)
 
   const assists = goal.assists.length
@@ -33,7 +35,13 @@ const GoalOverlay = ({ goal, awayAbbr, homeAbbr }: GoalOverlayProps) => {
   ].filter(Boolean).join(' · ')
 
   return (
-    <div className='goal-overlay' style={{ backgroundColor: team?.primaryColor ?? '#1a222c' }}>
+    <div
+      className={`goal-overlay${celebrate ? ' goal-overlay-celebrate' : ''}`}
+      style={{
+        backgroundColor: team?.primaryColor ?? '#1a222c',
+        '--team-secondary': team?.secondaryColor ?? '#f5f7fa'
+      } as React.CSSProperties}
+    >
       <div className='goal-pop'>
         <TeamBadge abbreviation={goal.teamAbbrev} useSecondary padding='42px 26px' />
       </div>

@@ -185,6 +185,7 @@ const NHLView = ({ games }: NHLViewProps) => {
           goal={activeGoal}
           awayAbbr={scoreGame?.away.abbreviation}
           homeAbbr={scoreGame?.home.abbreviation}
+          celebrate={activeGoal.teamAbbrev === 'STL'}
         />
       )}
     </>
