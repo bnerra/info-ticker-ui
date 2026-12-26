@@ -8,6 +8,7 @@ import PeriodByPeriod from '../Components/NHL/PeriodByPeriod'
 import PositionLeaders from '../Components/NHL/ForwardLeaders'
 import GoalOverlay from '../Modules/Sports/NHL/GoalOverlay'
 import { useGoalAlert } from '../hooks/useGoalAlert'
+import DivisionStrip from '../Components/NHL/DivisionStrip'
 
 type PrimaryView = 'inProgress' | 'concluded' | 'upcoming'
 
@@ -130,6 +131,9 @@ const NHLView = ({ games }: NHLViewProps) => {
         leftSidePlayers={games.goalieMatchup.away}
         rightSidePlayers={games.goalieMatchup.home}
       />
+    ),
+    games?.centralStandings && (
+      <DivisionStrip key='central' teams={games.centralStandings} />
     )
   ].filter(Boolean) as JSX.Element[]
 

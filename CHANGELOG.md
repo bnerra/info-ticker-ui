@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-26
+### Added
+- Central Division standings secondary module
+
 ## [1.3.0] - 2026-12-25
 ### Added
 - GoalOverlay to display when a team scores a goal with details
