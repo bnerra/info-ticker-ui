@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Added
 - GoalOverlay to display when a team scores a goal with details
+- Add flashy animation for stl goal
 
 ## [1.2.0] - 2026-12-25
 ### Added
