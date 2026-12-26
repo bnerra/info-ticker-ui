@@ -4,9 +4,10 @@ interface TeamBadgeProps {
   abbreviation: string
   useSecondary?: boolean // for color clashes
   fontSize?: string
+  padding?: string
 }
 
-const TeamBadge = ({ abbreviation, useSecondary = false, fontSize = '95px' }: TeamBadgeProps) => {
+const TeamBadge = ({ abbreviation, useSecondary = false, fontSize = '95px', padding = '0 24px' }: TeamBadgeProps) => {
   const team = nhlTeams.find((t: any) => t.abbreviation === abbreviation)
 
   const background = useSecondary ? team?.secondaryColor : team?.primaryColor
@@ -19,7 +20,7 @@ const TeamBadge = ({ abbreviation, useSecondary = false, fontSize = '95px' }: Te
       fontFamily: 'Rajdhani',
       fontWeight: 700,
       fontSize,
-      padding: '0 24px',
+      padding,
       borderRadius: '8px',
       display: 'inline-block'
     }}>

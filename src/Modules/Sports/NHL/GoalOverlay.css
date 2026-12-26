@@ -1,0 +1,39 @@
+.goal-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 40px;
+  padding: 0 48px;
+  color: #ffffff;
+  text-align: left;
+  animation: goal-fade-out 0.5s ease-in 9.5s forwards;
+}
+
+.goal-title { font-family: 'Rajdhani'; font-weight: 700; font-size: 110px; line-height: 1; letter-spacing: 6px; }
+.goal-title-long { font-size: 78px; }
+.goal-scorer { font-family: 'Rajdhani'; font-weight: 700; font-size: 56px; margin-top: 12px; padding-bottom: 14px; }
+.goal-detail { font-family: 'inter'; font-size: 28px; color: #e6e9ef; margin-top: 8px; }
+
+.goal-pop { animation: goal-pop 0.6s ease-out both; }
+.goal-rise { animation: goal-rise 0.5s ease-out both; }
+.goal-rise-1 { animation-delay: 0.5s; }
+.goal-rise-2 { animation-delay: 0.7s; }
+.goal-rise-3 { animation-delay: 0.9s; }
+
+@keyframes goal-pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+@keyframes goal-rise {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes goal-fade-out {
+  to { opacity: 0; }
+}

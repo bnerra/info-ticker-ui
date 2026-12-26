@@ -6,6 +6,8 @@ import NHLConcludedGameCard from '../Modules/Sports/NHL/NHLConcludedGame'
 import NHLUpcomingGameCard from '../Modules/Sports/NHL/NHLUpcomingGameCard'
 import PeriodByPeriod from '../Components/NHL/PeriodByPeriod'
 import PositionLeaders from '../Components/NHL/ForwardLeaders'
+import GoalOverlay from '../Modules/Sports/NHL/GoalOverlay'
+import { useGoalAlert } from '../hooks/useGoalAlert'
 
 type PrimaryView = 'inProgress' | 'concluded' | 'upcoming'
 
@@ -17,9 +19,42 @@ const PRIMARY_ROTATION_MS = 20000
 const SECONDARY_ROTATION_MS = 7000
 const SECONDARY_HEIGHT = '170px'
 
+// Dev-only: set to true to fake a goal 3 seconds after load.
+// import.meta.env.DEV is false in production builds, so this can't leak.
+const TEST_GOAL_ALERT = import.meta.env.DEV && true
+
+const MOCK_GOAL = {
+  eventId: -1,
+  teamAbbrev: 'STL',
+  isHome: true,
+  scorer: 'J. Snuggerud',
+  goalsToDate: 18,
+  assists: [{ name: 'R. Thomas', assistsToDate: 29 }],
+  periodLabel: '2ND',
+  timeInPeriod: '19:52',
+  strength: 'pp',
+  goalModifier: 'none',
+  shotType: 'snap',
+  awayScore: 2,
+  homeScore: 4,
+  isShootoutWinner: false
+}
+
 const NHLView = ({ games }: NHLViewProps) => {
   const [primaryRotationIndex, setPrimaryRotationIndex] = useState(0)
   const [currentSecondaryIndex, setCurrentSecondaryIndex] = useState(0)
+  const [mockGoals, setMockGoals] = useState<any[] | null>(null)
+
+  useEffect(() => {
+    if (!TEST_GOAL_ALERT) return
+
+    setMockGoals([]) // "live game, 0–0"
+    const timer = setTimeout(() => setMockGoals([MOCK_GOAL]), 3000)
+
+    return () => clearTimeout(timer)
+  }, [])
+
+  const activeGoal = useGoalAlert(TEST_GOAL_ALERT ? mockGoals : games?.liveGoals)
 
   const isGameInProgress = games?.viewStatus === 'inProgress'
 
@@ -131,15 +166,26 @@ const NHLView = ({ games }: NHLViewProps) => {
     ? secondaryModules[currentSecondaryIndex % secondaryModules.length]
     : null
 
+  // Live game normally. Falls back to the last game so the dev test has abbreviations.
+  const scoreGame = games?.nhlCurrentGame ?? games?.nhlLastGame
+
   return (
     <>
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+      <div style={{ position: 'relative', flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
         {PrimaryComponent}
       </div>
       {SecondaryComponent && (
         <div style={{ flexShrink: 0, height: SECONDARY_HEIGHT }}>
           {SecondaryComponent}
         </div>
+      )}
+      {activeGoal && (
+        <GoalOverlay
+          key={activeGoal.eventId}
+          goal={activeGoal}
+          awayAbbr={scoreGame?.away.abbreviation}
+          homeAbbr={scoreGame?.home.abbreviation}
+        />
       )}
     </>
   )
