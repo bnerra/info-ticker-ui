@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-25
+### Added
+- GoalOverlay to display when a team scores a goal with details
+- Add flashy animation for stl goal
+### Dependencies
+- Added `canvas-confetti` (confetti burst in the goal overlay)
+- Added `@types/canvas-confetti` (dev)
+
 ## [1.2.0] - 2026-12-25
 ### Added
 - add paged scoring summary to NHL cache
