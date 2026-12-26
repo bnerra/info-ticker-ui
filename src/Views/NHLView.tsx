@@ -21,7 +21,7 @@ const SECONDARY_HEIGHT = '170px'
 
 // Dev-only: set to true to fake a goal 3 seconds after load.
 // import.meta.env.DEV is false in production builds, so this can't leak.
-const TEST_GOAL_ALERT = import.meta.env.DEV && true
+const TEST_GOAL_ALERT = import.meta.env.DEV && false
 
 const MOCK_GOAL = {
   eventId: -1,

@@ -1,4 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { useEffect, useRef } from 'react'
+import confetti from 'canvas-confetti'
 import type React from 'react'
 import TeamBadge from '../../../Components/NHL/TeamBadge'
 import { getNhlTeam } from '../../../utils/nhlFormat'
@@ -21,6 +23,28 @@ const withTotal = (name: string, total: number | null) =>
 
 const GoalOverlay = ({ goal, awayAbbr, homeAbbr, celebrate = false }: GoalOverlayProps) => {
   const team = getNhlTeam(goal.teamAbbrev)
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+
+  // Blues goals: burst confetti from the center of the goal details.
+  useEffect(() => {
+    if (!celebrate || !canvasRef.current) return
+
+    const fire = confetti.create(canvasRef.current, { resize: true })
+
+    fire({
+      particleCount: 150,
+      spread: 360,
+      startVelocity: 35,
+      ticks: 250,
+      origin: {
+        x: 0.5,
+        y: 0.35
+      },
+      colors: [team?.secondaryColor ?? '#ffffff', '#ffffff']
+    })
+
+    return () => fire.reset()
+  }, [celebrate])
 
   const assists = goal.assists.length
     ? 'Assists: ' + goal.assists.map((a: any) => withTotal(a.name, a.assistsToDate)).join(', ')
@@ -42,11 +66,12 @@ const GoalOverlay = ({ goal, awayAbbr, homeAbbr, celebrate = false }: GoalOverla
         '--team-secondary': team?.secondaryColor ?? '#f5f7fa'
       } as React.CSSProperties}
     >
+      {celebrate && <canvas ref={canvasRef} className='goal-confetti' />}
       <div className='goal-pop'>
         <TeamBadge abbreviation={goal.teamAbbrev} useSecondary padding='42px 26px' />
       </div>
 
-      <div>
+      <div className='goal-content'>
         <div className={`goal-pop goal-title${goal.isShootoutWinner ? ' goal-title-long' : ''}`} style={{ color: team?.accentColor ?? '#f5f7fa' }}>
           {goal.isShootoutWinner ? 'SHOOTOUT WINNER' : 'GOAL'}
         </div>
