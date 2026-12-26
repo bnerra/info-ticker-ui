@@ -16,8 +16,8 @@ interface NHLViewProps {
   games: any // games.nhl from the SSE payload (undefined before the first message)
 }
 
-const PRIMARY_ROTATION_MS = 20000
-const SECONDARY_ROTATION_MS = 7000
+const MIN_PRIMARY_MS = 20000
+const SECONDARY_ROTATION_MS = 9000
 const SECONDARY_HEIGHT = '170px'
 
 // Dev-only: set to true to fake a goal 3 seconds after load.
@@ -138,27 +138,26 @@ const NHLView = ({ games }: NHLViewProps) => {
   ].filter(Boolean) as JSX.Element[]
 
   const secondaryModules = currentPrimaryModule === 'upcoming' ? upcomingModules : statModules
+  const primaryDuration = Math.max(MIN_PRIMARY_MS, secondaryModules.length * SECONDARY_ROTATION_MS)
 
   useEffect(() => {
     if (isGameInProgress) return
 
-    const interval = setInterval(() => {
+    const timer = setTimeout(() => {
       setPrimaryRotationIndex((prevIndex) => prevIndex + 1)
-    }, PRIMARY_ROTATION_MS)
+    }, primaryDuration)
 
-    return () => clearInterval(interval)
-  }, [isGameInProgress])
+    return () => clearTimeout(timer)
+  }, [isGameInProgress, primaryRotationIndex, primaryDuration])
 
   useEffect(() => {
+    setCurrentSecondaryIndex(0)
+
     const interval = setInterval(() => {
       setCurrentSecondaryIndex((prevIndex) => prevIndex + 1)
     }, SECONDARY_ROTATION_MS)
 
     return () => clearInterval(interval)
-  }, [])
-
-  useEffect(() => {
-    setCurrentSecondaryIndex(0)
   }, [currentPrimaryModule])
 
   const PrimaryComponent = currentPrimaryModule
