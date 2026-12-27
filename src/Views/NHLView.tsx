@@ -9,16 +9,24 @@ import PositionLeaders from '../Components/NHL/ForwardLeaders'
 import GoalOverlay from '../Modules/Sports/NHL/GoalOverlay'
 import { useGoalAlert } from '../hooks/useGoalAlert'
 import DivisionStrip from '../Components/NHL/DivisionStrip'
+import SecondaryFrame from '../Components/NHL/SecondaryFrame'
 
 type PrimaryView = 'inProgress' | 'concluded' | 'upcoming'
+
+interface SecondaryModule {
+  key: string
+  label: string
+  showBadges?: boolean
+  element: JSX.Element
+}
 
 interface NHLViewProps {
   games: any // games.nhl from the SSE payload (undefined before the first message)
 }
 
-const PRIMARY_ROTATION_MS = 20000
-const SECONDARY_ROTATION_MS = 7000
-const SECONDARY_HEIGHT = '170px'
+const MIN_PRIMARY_MS = 20000
+const SECONDARY_ROTATION_MS = 9000
+const SECONDARY_HEIGHT = '194px'
 
 // Dev-only: set to true to fake a goal 3 seconds after load.
 // import.meta.env.DEV is false in production builds, so this can't leak.
@@ -78,87 +86,113 @@ const NHLView = ({ games }: NHLViewProps) => {
   // Stats come from the live game while one is on, otherwise the last game
   // (the API decides which). Any module without data is left out.
   const statModules = [
-    games?.periodByPeriod && (
-      <PeriodByPeriod
-        key='periods'
-        awayTeam={games.periodByPeriod.away}
-        homeTeam={games.periodByPeriod.home}
-        labels={games.periodByPeriod.labels}
-      />
-    ),
-    ...(games?.scoringSummary ?? []).map((page: any, index: number) => (
+    games?.periodByPeriod && {
+      key: 'periods',
+      label: 'PERIODS',
+      showBadges: false,
+      element: (
+        <PeriodByPeriod
+          awayTeam={games.periodByPeriod.away}
+          homeTeam={games.periodByPeriod.home}
+          labels={games.periodByPeriod.labels}
+        />
+      )
+    },
+    ...(games?.scoringSummary ?? []).map((page: any, index: number, pages: any[]) => ({
+      key: `scoring-${index}`,
+      label: pages.length > 1 ? `SCORING ${index + 1}/${pages.length}` : 'SCORING',
+      showBadges: true,
+      element: <PositionLeaders leftSidePlayers={page.away} rightSidePlayers={page.home} />
+    })),
+    games?.forwardLeaders && {
+      key: 'forwards',
+      label: 'FORWARDS',
+      showBadges: true,
+      element: (
+        <PositionLeaders
+          leftSidePlayers={games.forwardLeaders.away}
+          rightSidePlayers={games.forwardLeaders.home}
+        />
+      )
+    },
+    games?.defenseLeaders && {
+      key: 'defense',
+      label: 'DEFENSE',
+      showBadges: true,
+      element: (
+        <PositionLeaders
+          leftSidePlayers={games.defenseLeaders.away}
+          rightSidePlayers={games.defenseLeaders.home}
+        />
+      )
+    },
+    games?.goalieSummary && {
+      key: 'goalies',
+      label: 'GOALIES',
+      showBadges: true,
+      element: (
       <PositionLeaders
-        key={`scoring-${index}`}
-        leftSidePlayers={page.away}
-        rightSidePlayers={page.home}
-      />
-    )),
-    games?.forwardLeaders && (
-      <PositionLeaders
-        key='forwards'
-        leftSidePlayers={games.forwardLeaders.away}
-        rightSidePlayers={games.forwardLeaders.home}
-      />
-    ),
-    games?.defenseLeaders && (
-      <PositionLeaders
-        key='defense'
-        leftSidePlayers={games.defenseLeaders.away}
-        rightSidePlayers={games.defenseLeaders.home}
-      />
-    ),
-    games?.goalieSummary && (
-      <PositionLeaders
-        key='goalies'
         leftSidePlayers={games.goalieSummary.away}
         rightSidePlayers={games.goalieSummary.home}
       />
-    )
-  ].filter(Boolean) as JSX.Element[]
+    )}
+  ].filter(Boolean) as SecondaryModule[]
 
   const upcomingModules = [
-    games?.hotSkaters && (
-      <PositionLeaders
-        key='hot-skaters'
-        leftSidePlayers={games.hotSkaters.away}
-        rightSidePlayers={games.hotSkaters.home}
-      />
-    ),
-    games?.goalieMatchup && (
-      <PositionLeaders
-        key='goalie-matchup'
-        stacked
-        leftSidePlayers={games.goalieMatchup.away}
-        rightSidePlayers={games.goalieMatchup.home}
-      />
-    ),
-    games?.centralStandings && (
-      <DivisionStrip key='central' teams={games.centralStandings} />
-    )
-  ].filter(Boolean) as JSX.Element[]
+    games?.hotSkaters && {
+      key: 'hot-skaters',
+      label: 'LAST 5 GAMES',
+      showBadges: true,
+      element: (
+        <PositionLeaders
+          leftSidePlayers={games.hotSkaters.away}
+          rightSidePlayers={games.hotSkaters.home}
+        />
+      )
+    },
+    games?.goalieMatchup && {
+      key: 'goalie-matchup',
+      label: 'SEASON GOALIES',
+      showBadges: true,
+      element: (
+        <PositionLeaders
+          stacked
+          leftSidePlayers={games.goalieMatchup.away}
+          rightSidePlayers={games.goalieMatchup.home}
+        />
+      )
+    },
+    games?.centralStandings && {
+      key: 'central',
+      label: 'CENTRAL',
+      showBadges: false,
+      element: (
+        <DivisionStrip teams={games.centralStandings} />
+      )
+    }
+  ].filter(Boolean) as SecondaryModule[]
 
   const secondaryModules = currentPrimaryModule === 'upcoming' ? upcomingModules : statModules
+  const primaryDuration = Math.max(MIN_PRIMARY_MS, secondaryModules.length * SECONDARY_ROTATION_MS)
 
   useEffect(() => {
     if (isGameInProgress) return
 
-    const interval = setInterval(() => {
+    const timer = setTimeout(() => {
       setPrimaryRotationIndex((prevIndex) => prevIndex + 1)
-    }, PRIMARY_ROTATION_MS)
+    }, primaryDuration)
 
-    return () => clearInterval(interval)
-  }, [isGameInProgress])
+    return () => clearTimeout(timer)
+  }, [isGameInProgress, primaryRotationIndex, primaryDuration])
 
   useEffect(() => {
+    setCurrentSecondaryIndex(0)
+
     const interval = setInterval(() => {
       setCurrentSecondaryIndex((prevIndex) => prevIndex + 1)
     }, SECONDARY_ROTATION_MS)
 
     return () => clearInterval(interval)
-  }, [])
-
-  useEffect(() => {
-    setCurrentSecondaryIndex(0)
   }, [currentPrimaryModule])
 
   const PrimaryComponent = currentPrimaryModule
@@ -166,21 +200,36 @@ const NHLView = ({ games }: NHLViewProps) => {
     : <div style={{ flex: 1, alignContent: 'center' }}>Loading NHL data…</div>
 
   // Guard against an empty list: index % 0 is NaN, which would pick undefined.
-  const SecondaryComponent = secondaryModules.length
-    ? secondaryModules[currentSecondaryIndex % secondaryModules.length]
-    : null
+  // const SecondaryComponent = secondaryModules.length
+  //   ? secondaryModules[currentSecondaryIndex % secondaryModules.length]
+  //   : null
 
   // Live game normally. Falls back to the last game so the dev test has abbreviations.
   const scoreGame = games?.nhlCurrentGame ?? games?.nhlLastGame
+
+  const secondaryGame = currentPrimaryModule === 'upcoming'
+    ? games?.nhlNextGame
+    : games?.nhlCurrentGame ?? games?.nhlLastGame
+
+  const currentSecondary = secondaryModules.length
+    ? secondaryModules[currentSecondaryIndex % secondaryModules.length]
+    : null
 
   return (
     <>
       <div style={{ position: 'relative', flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
         {PrimaryComponent}
       </div>
-      {SecondaryComponent && (
+      {currentSecondary && (
         <div style={{ flexShrink: 0, height: SECONDARY_HEIGHT }}>
-          {SecondaryComponent}
+          <SecondaryFrame
+            key={currentSecondary.key}
+            label={currentSecondary.label}
+            awayAbbr={currentSecondary.showBadges ? secondaryGame?.away.abbreviation : undefined}
+            homeAbbr={currentSecondary.showBadges ? secondaryGame?.home.abbreviation : undefined}
+          >
+            {currentSecondary.element}
+          </SecondaryFrame>
         </div>
       )}
       {activeGoal && (

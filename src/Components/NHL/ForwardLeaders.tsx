@@ -1,8 +1,9 @@
 import * as React from 'react'
 
 export interface DynamicPlayerData {
-  name: string;
-  [key: string]: string | number;
+  name: string
+  headline?: string
+  [key: string]: string | number | undefined
 }
 
 interface PositionMatchupProps {
@@ -25,8 +26,9 @@ const PositionLeaders: React.FC<PositionMatchupProps> = ({ leftSidePlayers, righ
         <div style={isRightAligned ? styles.nameLeft : styles.nameRight}>
           {player.name}
         </div>
-        <div style={{ ...styles.statRow, justifyContent: isRightAligned ? 'flex-end' : 'flex-start' }}>
-          {player.summary}
+        <div style={{ ...styles.statRow, justifyContent: isRightAligned ? 'flex-end' : 'flex-start', alignItems: 'baseline' }}>
+          {player.headline && <span style={styles.headline}>{player.headline}</span>}
+          <span>{player.summary}</span>
         </div>
       </div>
     )
@@ -65,6 +67,12 @@ const PositionLeaders: React.FC<PositionMatchupProps> = ({ leftSidePlayers, righ
       gap: '12px',
       alignItems: 'center'
     },
+    headline: {
+      fontFamily: 'Rajdhani',
+      fontWeight: 600,
+      fontSize: '31px',
+      color: '#f5f7fa'
+    },
     divider: {
       width: '1px',
       height: '100px',
@@ -74,7 +82,7 @@ const PositionLeaders: React.FC<PositionMatchupProps> = ({ leftSidePlayers, righ
     batterBlock: {
       display: 'flex',
       gap: '16px',
-      fontSize: '29px'
+      fontSize: '27px'
     },
     nameLeft: {
       fontFamily: 'sans-serif',
