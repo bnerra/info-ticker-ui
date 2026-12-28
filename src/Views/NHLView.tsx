@@ -66,6 +66,7 @@ const NHLView = ({ games }: NHLViewProps) => {
   const activeGoal = useGoalAlert(TEST_GOAL_ALERT ? mockGoals : games?.liveGoals)
 
   const isGameInProgress = games?.viewStatus === 'inProgress'
+  // const isGameInProgress = true // TEMP: games?.viewStatus === 'inProgress'
 
   // Only rotate through views that actually have a game to show.
   const rotatingPrimaryModules: PrimaryView[] = []
@@ -78,7 +79,13 @@ const NHLView = ({ games }: NHLViewProps) => {
       : rotatingPrimaryModules[primaryRotationIndex % rotatingPrimaryModules.length]
 
   const PRIMARY_COMPONENTS: Record<PrimaryView, JSX.Element> = {
-    inProgress: <NHLCurrentGame values={games?.nhlCurrentGame} />,
+    inProgress: <NHLCurrentGame values={games?.nhlCurrentGame} powerPlay={games?.powerPlay} />,
+//     inProgress: (
+//   <NHLCurrentGame
+//     values={games?.nhlCurrentGame ?? games?.nhlLastGame} /* TEMP: fallback */
+//     powerPlay={{ teamAbbrev: 'STL', strength: '5v4', timeRemaining: '01:10', secondsRemaining: 70 }} /* TEMP: real value is games?.powerPlay */
+//   />
+// ),
     concluded: <NHLConcludedGameCard values={games?.nhlLastGame} />,
     upcoming: <NHLUpcomingGameCard values={games?.nhlNextGame} />
   }
