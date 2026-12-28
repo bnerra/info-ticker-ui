@@ -10,6 +10,7 @@ import GoalOverlay from '../Modules/Sports/NHL/GoalOverlay'
 import { useGoalAlert } from '../hooks/useGoalAlert'
 import DivisionStrip from '../Components/NHL/DivisionStrip'
 import SecondaryFrame from '../Components/NHL/SecondaryFrame'
+import PowerPlayDetails from '../Components/NHL/PowerPlayDetails'
 
 type PrimaryView = 'inProgress' | 'concluded' | 'upcoming'
 
@@ -26,7 +27,7 @@ interface NHLViewProps {
 
 const MIN_PRIMARY_MS = 20000
 const SECONDARY_ROTATION_MS = 9000
-const SECONDARY_HEIGHT = '194px'
+const SECONDARY_HEIGHT = '188px'
 
 // Dev-only: set to true to fake a goal 3 seconds after load.
 // import.meta.env.DEV is false in production builds, so this can't leak.
@@ -80,11 +81,11 @@ const NHLView = ({ games }: NHLViewProps) => {
 
   const PRIMARY_COMPONENTS: Record<PrimaryView, JSX.Element> = {
     inProgress: <NHLCurrentGame values={games?.nhlCurrentGame} powerPlay={games?.powerPlay} />,
-//     inProgress: (
-//   <NHLCurrentGame
-//     values={games?.nhlCurrentGame ?? games?.nhlLastGame} /* TEMP: fallback */
-//     powerPlay={{ teamAbbrev: 'STL', strength: '5v4', timeRemaining: '01:10', secondsRemaining: 70 }} /* TEMP: real value is games?.powerPlay */
-//   />
+  //   inProgress: (
+  // <NHLCurrentGame
+  //   values={games?.nhlCurrentGame ?? games?.nhlLastGame} /* TEMP: fallback */
+  //   powerPlay={{ teamAbbrev: 'STL', strength: '5v4', timeRemaining: '01:10', secondsRemaining: 70 }} /* TEMP: real value is games?.powerPlay */
+  // />
 // ),
     concluded: <NHLConcludedGameCard values={games?.nhlLastGame} />,
     upcoming: <NHLUpcomingGameCard values={games?.nhlNextGame} />
@@ -179,7 +180,34 @@ const NHLView = ({ games }: NHLViewProps) => {
     }
   ].filter(Boolean) as SecondaryModule[]
 
-  const secondaryModules = currentPrimaryModule === 'upcoming' ? upcomingModules : statModules
+  // TEMP: fake power play for testing
+  // const TEMP_PP = { teamAbbrev: 'STL', strength: '5v4', timeRemaining: '01:10', secondsRemaining: 70 }
+  // const TEMP_PP_DETAILS = [
+  //   { playerName: 'A. Fox', sweaterNumber: 23, teamAbbrev: 'NYR', timeRemaining: '1:10', infraction: 'Roughing', duration: 2, drawnBy: 'M. McTavish' },
+  //   { playerName: 'S. Morrow', sweaterNumber: 60, teamAbbrev: 'NYR', timeRemaining: '0:42', infraction: 'Interference', duration: 2, drawnBy: null }
+  // ]
+
+  // const powerPlayModule: SecondaryModule | null =
+  // isGameInProgress && TEMP_PP && TEMP_PP_DETAILS // TEMP: games?.powerPlay && games?.powerPlayDetails
+  //   ? {
+  //       key: 'power-play',
+  //       label: TEMP_PP.strength === '5v4' ? 'POWER PLAY' : `POWER PLAY · ${TEMP_PP.strength}`, // TEMP
+  //       element: <PowerPlayDetails penalties={TEMP_PP_DETAILS} /> // TEMP
+  //     }
+  //   : null
+  const powerPlayModule: SecondaryModule | null =
+    isGameInProgress && games?.powerPlay && games?.powerPlayDetails
+      ? {
+          key: 'power-play',
+          label: games.powerPlay.strength === '5v4' ? 'POWER PLAY' : `POWER PLAY · ${games.powerPlay.strength}`,
+          element: <PowerPlayDetails penalties={games.powerPlayDetails} />
+        }
+      : null
+
+  const secondaryModules = powerPlayModule
+    ? [powerPlayModule]
+    : currentPrimaryModule === 'upcoming' ? upcomingModules : statModules
+
   const primaryDuration = Math.max(MIN_PRIMARY_MS, secondaryModules.length * SECONDARY_ROTATION_MS)
 
   useEffect(() => {
