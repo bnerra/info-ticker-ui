@@ -5,9 +5,7 @@ import { formatPeriod, homeBadgeNeedsSecondary } from '../../../utils/nhlFormat'
 const textColor = '#f5f7fa'
 const subTextColor = '#cfcfcf'
 
-const NHLCurrentGame = (values: any) => {
-  const gameData = values.values
-
+const NHLCurrentGame = ({ values: gameData, powerPlay }: any) => {
   if (!gameData) {
     return <div>Loading</div>
   }
@@ -25,9 +23,14 @@ const NHLCurrentGame = (values: any) => {
       <div style={{ alignContent: 'center', fontSize: '150px', fontFamily: 'sans-serif', color: textColor }}>
         {team.score ?? 0}
       </div>
-      <div style={{ alignContent: 'end', marginBottom: '10px', fontSize: '40px', fontFamily: 'inter', color: subTextColor }}>
-        {/* The boxscore omits sog until a team records its first shot. */}
-        SOG {team.sog ?? 0}
+      <div style={{ alignSelf: 'end', marginBottom: '10px', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '14px', fontSize: '40px', fontFamily: 'inter', color: subTextColor }}>
+        <span>SOG {team.sog ?? 0}</span>
+
+        {powerPlay?.teamAbbrev === team.abbreviation && (
+          <span style={{ backgroundColor: '#FCB514', color: '#1a222c', fontFamily: 'Rajdhani', fontWeight: 700, padding: '4px 12px', borderRadius: '6px' }}>
+            {powerPlay.strength === '5v4' ? 'PP' : powerPlay.strength} {powerPlay.timeRemaining.replace(/^0/, '')}
+          </span>
+        )}
       </div>
     </div>
   )
