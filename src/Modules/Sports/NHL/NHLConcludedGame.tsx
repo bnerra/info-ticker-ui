@@ -15,25 +15,29 @@ const NHLConcludedGameCard = (values: any) => {
   const { away, home } = gameData
   const homeSecondary = homeBadgeNeedsSecondary(away.abbreviation, home.abbreviation)
 
+  const renderTeamInfo = (team: any, useSecondary = false) => (
+    <div style={{ display: 'grid', alignContent: 'center', rowGap: '50px', paddingTop: '45px' }}>
+      <div>
+        <TeamBadge abbreviation={team.abbreviation} useSecondary={useSecondary} />
+      </div>
+
+      <div style={{ display: 'grid', rowGap: '40px' }}>
+        <div style={{ fontSize: '52px', fontFamily: 'sans-serif', color: textColor }}>
+          ({formatRecord(team.record)})
+        </div>
+        <div style={{ fontSize: '36px', fontFamily: 'inter', color: subTextColor }}>
+          SOG {team.sog ?? 0}
+        </div>
+      </div>
+    </div>
+  )
+
   return (
     <div className='nhl-game-concluded' style={{ flex: 1, minHeight: 0, overflow: 'hidden', display: 'grid', gridTemplateColumns: '2fr 1fr 2fr', height: '100%' }}>
 
       {/* AWAY TEAM INFO */}
       <div style={{ display: 'grid', gridTemplateColumns: '2.2fr 1.2fr', backgroundColor: '#1a222c' }}>
-        <div style={{ display: 'grid', alignContent: 'center', rowGap: '50px', paddingTop: '45px' }}>
-          <div>
-            <TeamBadge abbreviation={away.abbreviation} />
-          </div>
-          
-          <div style={{ display: 'grid', rowGap: '40px'}}>
-            <div style={{ fontSize: '52px', fontFamily: 'sans-serif', color: textColor }}>
-              ({formatRecord(away.record)})
-            </div>
-            <div style={{ fontSize: '36px', fontFamily: 'inter', color: subTextColor }}>
-              SOG {away.sog ?? 0}
-            </div>
-          </div>
-        </div>
+        {renderTeamInfo(away)}
         <div style={{ alignContent: 'center', fontSize: '125px', fontFamily: 'sans-serif', color: textColor }}>
           {away.score}
         </div>
@@ -54,20 +58,7 @@ const NHLConcludedGameCard = (values: any) => {
         <div style={{ alignContent: 'center', fontSize: '125px', fontFamily: 'sans-serif', color: textColor }}>
           {home.score}
         </div>
-        <div style={{ display: 'grid', alignContent: 'center', rowGap: '50px', paddingTop: '45px' }}>
-          <div>
-            <TeamBadge abbreviation={home.abbreviation} useSecondary={homeSecondary} />
-          </div>
-
-          <div style={{ display: 'grid', rowGap: '40px'}}>
-            <div style={{ fontSize: '52px', fontFamily: 'sans-serif', color: textColor }}>
-              ({formatRecord(home.record)})
-            </div>
-            <div style={{ fontSize: '36px', fontFamily: 'inter', color: subTextColor }}>
-              SOG {home.sog ?? 0}
-            </div>
-          </div>
-        </div>
+        {renderTeamInfo(home, homeSecondary)}
       </div>
     </div>
   )

@@ -22,7 +22,7 @@ const PositionLeaders: React.FC<PositionMatchupProps> = ({ leftSidePlayers, righ
     const isRightAligned = alignment === 'left'
 
     return (
-      <div style={{ ...styles.batterBlock, ...(stacked && { flexDirection: 'column' as const, gap: '2px '})}}>
+      <div style={{ ...styles.batterBlock, ...(stacked && { flexDirection: 'column' as const, gap: '6px '})}}>
         <div style={isRightAligned ? styles.nameLeft : styles.nameRight}>
           {player.name}
         </div>
@@ -104,6 +104,7 @@ const PositionLeaders: React.FC<PositionMatchupProps> = ({ leftSidePlayers, righ
       display: 'flex',
       gap: '16px',
       color: '#cfcfcf',
+      lineHeight: 1.25
     }
   }
 

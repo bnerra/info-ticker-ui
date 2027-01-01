@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - NHL shared loading state with spinner, no-games message
 ### Changed
 - NHL tighten live and upcoming team stacks, nudge live clock up
+- NHL added spacing between leaders stats lines
 
 ## [1.6.0] - 2026-12-28
 ### Added
