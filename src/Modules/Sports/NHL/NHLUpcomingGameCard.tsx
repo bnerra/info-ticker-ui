@@ -1,24 +1,23 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import LoadingState from '../../../Components/LoadingState'
 import TeamBadge from '../../../Components/NHL/TeamBadge'
 import { formatGameDate, formatLocalTime, formatRecord, homeBadgeNeedsSecondary } from '../../../utils/nhlFormat'
 
 const textColor = '#f5f7fa'
 
-const NHLUpcomingGameCard = (values: any) => {
-  const gameData = values.values
-
+const NHLUpcomingGameCard = ({ values: gameData }: any) => {
   if (!gameData) {
-    return <div>Loading</div>
+    return <LoadingState message='Loading game…' />
   }
 
   const { away, home } = gameData
 
   const renderTeam = (team: any, useSecondary = false) => (
-    <div style={{ display: 'grid', gridTemplateRows: '1.8fr 1fr', alignContent: 'center', backgroundColor: '#1a222c' }}>
-      <div style={{ alignContent: 'end' }}>
+    <div style={{ display: 'grid', alignContent: 'center', rowGap: '24px', backgroundColor: '#1a222c' }}>
+      <div>
         <TeamBadge abbreviation={team.abbreviation} useSecondary={useSecondary} fontSize='110px' />
       </div>
-      <div style={{ alignContent: 'center', fontSize: '50px', fontFamily: 'sans-serif', color: textColor }}>
+      <div style={{ fontSize: '50px', fontFamily: 'sans-serif', color: textColor }}>
         ({formatRecord(team.record)})
       </div>
     </div>

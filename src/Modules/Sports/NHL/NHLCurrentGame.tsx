@@ -16,14 +16,14 @@ const NHLCurrentGame = ({ values: gameData, powerPlay }: any) => {
   const period = formatPeriod(periodDescriptor)
 
   const renderTeam = (team: any, useSecondary = false) => (
-    <div style={{ display: 'grid', gridTemplateRows: '1.4fr 1.6fr 0.6fr', backgroundColor: '#1a222c' }}>
-      <div style={{ alignContent: 'center' }}>
+    <div style={{ display: 'grid', alignContent: 'center', rowGap: '8px', paddingTop: '25px', backgroundColor: '#1a222c' }}>
+      <div>
         <TeamBadge abbreviation={team.abbreviation} useSecondary={useSecondary} />
       </div>
-      <div style={{ alignContent: 'center', fontSize: '150px', fontFamily: 'sans-serif', color: textColor }}>
+      <div style={{ fontSize: '150px', fontFamily: 'sans-serif', color: textColor, lineHeight: 1 }}>
         {team.score ?? 0}
       </div>
-      <div style={{ alignSelf: 'end', marginBottom: '10px', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '14px', fontSize: '40px', fontFamily: 'inter', color: subTextColor }}>
+      <div style={{ marginBottom: '20px', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '14px', fontSize: '40px', fontFamily: 'inter', color: subTextColor }}>
         <span>SOG {team.sog ?? 0}</span>
 
         {powerPlay?.teamAbbrev === team.abbreviation && (
@@ -48,7 +48,7 @@ const NHLCurrentGame = ({ values: gameData, powerPlay }: any) => {
         <p style={{ fontSize: '63px', whiteSpace: 'nowrap' }}>
           {isIntermission ? `END ${period}` : period}
         </p>
-        <p style={{ fontSize: '60px', whiteSpace: 'nowrap' }}>
+        <p style={{ fontSize: '60px', whiteSpace: 'nowrap', transform: 'translateY(-16px)' }}>
           {isIntermission ? `INT ${clock?.timeRemaining ?? ''}` : clock?.timeRemaining}
         </p>
       </div>

@@ -82,12 +82,12 @@ const NHLView = ({ games }: NHLViewProps) => {
 
   const PRIMARY_COMPONENTS: Record<PrimaryView, JSX.Element> = {
     inProgress: <NHLCurrentGame values={games?.nhlCurrentGame} powerPlay={games?.powerPlay} />,
-  //   inProgress: (
-  // <NHLCurrentGame
-  //   values={games?.nhlCurrentGame ?? games?.nhlLastGame} /* TEMP: fallback */
-  //   powerPlay={{ teamAbbrev: 'STL', strength: '5v4', timeRemaining: '01:10', secondsRemaining: 70 }} /* TEMP: real value is games?.powerPlay */
-  // />
-// ),
+    // inProgress: (
+    //   <NHLCurrentGame
+    //     values={games?.nhlCurrentGame ?? games?.nhlLastGame} /* TEMP: fallback */
+    //     powerPlay={{ teamAbbrev: 'STL', strength: '5v4', timeRemaining: '01:10', secondsRemaining: 70 }} /* TEMP: real value is games?.powerPlay */
+    //   />
+    // ),
     concluded: <NHLConcludedGameCard values={games?.nhlLastGame} />,
     upcoming: <NHLUpcomingGameCard values={games?.nhlNextGame} />
   }
