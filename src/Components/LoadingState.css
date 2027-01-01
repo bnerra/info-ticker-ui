@@ -1,0 +1,31 @@
+.loading-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background-color: #1a222c;
+}
+
+.loading-spinner {
+  width: 96px;
+  height: 96px;
+  border: 10px solid #2a333f;
+  border-top-color: #FCB514;
+  border-radius: 50%;
+  animation: loading-spin 0.9s linear infinite;
+}
+
+.loading-message {
+  margin: 0;
+  font-family: 'Rajdhani';
+  font-weight: 700;
+  font-size: 60px;
+  letter-spacing: 2px;
+  color: #cfcfcf;
+}
+
+@keyframes loading-spin {
+  to { transform: rotate(360deg); }
+}
