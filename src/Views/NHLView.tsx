@@ -11,6 +11,7 @@ import { useGoalAlert } from '../hooks/useGoalAlert'
 import DivisionStrip from '../Components/NHL/DivisionStrip'
 import SecondaryFrame from '../Components/NHL/SecondaryFrame'
 import PowerPlayDetails from '../Components/NHL/PowerPlayDetails'
+import LoadingState from '../Components/LoadingState'
 
 type PrimaryView = 'inProgress' | 'concluded' | 'upcoming'
 
@@ -230,9 +231,13 @@ const NHLView = ({ games }: NHLViewProps) => {
     return () => clearInterval(interval)
   }, [currentPrimaryModule])
 
+  // const PrimaryComponent = currentPrimaryModule
+  //   ? PRIMARY_COMPONENTS[currentPrimaryModule]
+  //   : <LoadingState message='Loading NHL data…' />
+
   const PrimaryComponent = currentPrimaryModule
     ? PRIMARY_COMPONENTS[currentPrimaryModule]
-    : <div style={{ flex: 1, alignContent: 'center' }}>Loading NHL data…</div>
+    : <div className='loading-message' style={{ flex: 1, alignContent: 'center', backgroundColor: '#1a222c' }}>No NHL games scheduled</div>
 
   // Guard against an empty list: index % 0 is NaN, which would pick undefined.
   // const SecondaryComponent = secondaryModules.length
@@ -249,6 +254,10 @@ const NHLView = ({ games }: NHLViewProps) => {
   const currentSecondary = secondaryModules.length
     ? secondaryModules[currentSecondaryIndex % secondaryModules.length]
     : null
+
+  if (!games) {
+    return <LoadingState message='Loading NHL data…' />
+  }
 
   return (
     <>
